@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pola Marga-Marga Suku Simalungun — Aplikasi Silsilah Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative Hiou Simalungun Ribbon -->
+  <div class="hiou-ribbon" aria-hidden="true"></div>
+
+  <!-- Top Heritage Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5D08A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 7v10l8 5 8-5V7l-8-5z" />
+            <path d="M12 22V12" />
+            <path d="M12 12L4 7" />
+            <path d="M12 12l8-5" />
+            <circle cx="12" cy="12" r="2.2" fill="#F5D08A" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Pola Marga-Marga Suku Simalungun</h1>
+          <p class="brand-subtitle">Silsilah Interaktif SISADAPUR · Referensi Bagan Hal. 279</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="globalSearch"
+            class="search-input"
+            placeholder="Cari marga, sub-marga, wilayah (mis. Sipolha, Tambak, Turnip)..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchClear" class="search-clear" title="Hapus pencarian" aria-label="Hapus pencarian">&times;</button>
+          <div id="searchDropdown" class="search-dropdown" role="listbox"></div>
+        </div>
+
+        <button type="button" id="btnOpenAddModal" class="btn btn-gold">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Tambah Sub-Marga
+        </button>
+
+        <button type="button" id="btnExportJson" class="btn btn-ghost-dark" title="Ekspor data silsilah (JSON)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Ekspor Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar" aria-label="Navigasi Utama">
+    <div class="nav-inner">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tree" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="5" cy="12" r="2.5"></circle>
+            <circle cx="19" cy="6" r="2.5"></circle>
+            <circle cx="19" cy="12" r="2.5"></circle>
+            <circle cx="19" cy="18" r="2.5"></circle>
+            <path d="M7.5 12H16.5"></path>
+            <path d="M7.5 12C11 12 12 6 16.5 6"></path>
+            <path d="M7.5 12C11 12 12 18 16.5 18"></path>
+          </svg>
+          Pohon Silsilah
+        </button>
+        <button type="button" class="tab-btn" data-tab="directory" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Direktori Marga
+        </button>
+        <button type="button" class="tab-btn" data-tab="tutur" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Cek Tutur &amp; Hubungan
+        </button>
+        <button type="button" class="tab-btn" data-tab="archive" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          Bagan Asli &amp; Catatan (NB)
+        </button>
+      </div>
+
+      <div class="stats-strip" id="statsStrip">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+
+    <!-- ==================== TAB 1: POHON SILSILAH INTERAKTIF ==================== -->
+    <section id="view-tree" class="view-section active" aria-label="Pohon Silsilah Interaktif">
+      <div class="tree-toolbar">
+        <div class="clan-filters" id="clanFilters">
+          <button type="button" class="filter-pill active" data-clan="all">
+            Semua Marga (4)
+          </button>
+          <button type="button" class="filter-pill" data-clan="damanik">
+            <span class="dot" style="background: var(--c-damanik)"></span>Damanik
+          </button>
+          <button type="button" class="filter-pill" data-clan="purba">
+            <span class="dot" style="background: var(--c-purba)"></span>Purba
+          </button>
+          <button type="button" class="filter-pill" data-clan="sinaga">
+            <span class="dot" style="background: var(--c-sinaga)"></span>Sinaga
+          </button>
+          <button type="button" class="filter-pill" data-clan="saragih">
+            <span class="dot" style="background: var(--c-saragih)"></span>Saragih
+          </button>
+        </div>
+
+        <div class="tree-controls">
+          <button type="button" class="btn" id="btnExpandAll" title="Buka seluruh cabang">Buka Semua</button>
+          <button type="button" class="btn" id="btnCollapseBranches" title="Ringkas ke tingkat cabang utama">Ringkas</button>
+          <button type="button" class="btn" id="btnFitTree" title="Sesuaikan tampilan ke layar">Pas di Layar</button>
+          <div class="zoom-group" aria-label="Kontrol Zoom">
+            <button type="button" id="btnZoomOut" title="Perkecil">−</button>
+            <span class="zoom-level" id="zoomReadout">100%</span>
+            <button type="button" id="btnZoomIn" title="Perbesar">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tree-workspace">
+        <!-- SVG Canvas -->
+        <div class="canvas-card">
+          <svg id="treeSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram Pohon Silsilah Suku Simalungun">
+            <g id="treeViewport">
+              <g id="treeLinks"></g>
+              <g id="treeNodes"></g>
+            </g>
+          </svg>
+          <div class="canvas-hint">Geser kanvas · Scroll untuk zoom · Klik tombol (+) pada cabang atau pilih filter marga untuk membuka sub-marga</div>
+          <div class="canvas-legend" aria-hidden="true">
+            <span class="legend-item"><span class="dot" style="background:#8B1E24;width:8px;height:8px;border-radius:50%;display:inline-block"></span>Damanik</span>
+            <span class="legend-item"><span class="dot" style="background:#A87018;width:8px;height:8px;border-radius:50%;display:inline-block"></span>Purba</span>
+            <span class="legend-item"><span class="dot" style="background:#1B4D5C;width:8px;height:8px;border-radius:50%;display:inline-block"></span>Sinaga</span>
+            <span class="legend-item"><span class="dot" style="background:#9A4420;width:8px;height:8px;border-radius:50%;display:inline-block"></span>Saragih</span>
+          </div>
+        </div>
+
+        <!-- Detail Side Panel -->
+        <aside class="detail-card" id="detailPanel" aria-live="polite">
+          <!-- Diisi oleh JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DIREKTORI MARGA ==================== -->
+    <section id="view-directory" class="view-section" aria-label="Direktori Marga Simalungun">
+      <div class="dir-header">
+        <div>
+          <h2 class="dir-title">Direktori Lengkap 4 Marga Pokok Simalungun</h2>
+          <p class="panel-lead" style="margin:4px 0 0">Klik sub-marga mana pun untuk langsung menyorot posisinya di Pohon Silsilah Interaktif.</p>
+        </div>
+        <div class="clan-filters" id="dirFilters">
+          <button type="button" class="filter-pill active" data-clan="all">Semua</button>
+          <button type="button" class="filter-pill" data-clan="damanik">Damanik</button>
+          <button type="button" class="filter-pill" data-clan="purba">Purba</button>
+          <button type="button" class="filter-pill" data-clan="sinaga">Sinaga</button>
+          <button type="button" class="filter-pill" data-clan="saragih">Saragih</button>
+        </div>
+      </div>
+
+      <div class="dir-grid" id="directoryGrid">
+        <!-- Diisi oleh JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CEK TUTUR & HUBUNGAN ==================== -->
+    <section id="view-tutur" class="view-section" aria-label="Panduan Tutur dan Hubungan Marga">
+      <div class="tutur-layout">
+        <div class="panel-card">
+          <h2>Simulasi Cek Hubungan &amp; Tutur Marga</h2>
+          <p class="panel-lead">
+            Pilih dua sub-marga untuk melihat keterkaitan marga pokok, cabang rumpun, serta panduan tutur (sapaan pergaulan) berdasarkan catatan pada bagan halaman 279.
+          </p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="tuturMargaA">Marga / Sub-Marga Pertama (Anda)</label>
+              <select id="tuturMargaA" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="tuturMargaB">Marga / Sub-Marga Kedua (Lawan Bicara)</label>
+              <select id="tuturMargaB" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+              <label>Perbandingan Usia Lawan Bicara</label>
+              <div class="radio-row" id="ageGroup">
+                <label class="radio-tile active">
+                  <input type="radio" name="ageRelation" value="older" checked />
+                  Lebih Tua
+                </label>
+                <label class="radio-tile">
+                  <input type="radio" name="ageRelation" value="same" />
+                  Sebaya
+                </label>
+                <label class="radio-tile">
+                  <input type="radio" name="ageRelation" value="younger" />
+                  Lebih Muda
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="tutur-result" id="tuturResult">
+            <!-- Diisi oleh JS -->
+          </div>
+        </div>
+
+        <div class="nb-card">
+          <span class="badge badge-type" style="margin-bottom:10px">Dasar Aturan dari Bagan Asli</span>
+          <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.38rem">Catatan Penting (NB) Hal. 279</h2>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.88rem">
+            Bagan <em>Pola Marga-Marga Suku Simalungun</em> mencantumkan tiga prinsip utama yang wajib dipahami saat membaca silsilah ini:
+          </p>
+          <ul class="nb-list" id="nbListTutur"></ul>
+
+          <div class="tutur-callout" style="margin-top:18px">
+            <strong>Mengenal SISADAPUR &amp; Tolu Sahundulan</strong>
+            Keempat marga pokok Simalungun kerap disingkat <strong>SISADAPUR</strong> (<strong>Si</strong>naga, <strong>Sa</strong>ragih, <strong>Da</strong>manik, <strong>Pur</strong>ba). Dalam kehidupan adat Simalungun, relasi antar-marga berjalan dalam falsafah <em>Tolu Sahundulan</em> (<strong>Tondong</strong> / pihak pemberi istri, <strong>Sanina</strong> / saudara semarga, dan <strong>Anak Boru</strong> / pihak penerima istri) yang ditentukan oleh hubungan perkawinan keluarga.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BAGAN ASLI & CATATAN ==================== -->
+    <section id="view-archive" class="view-section" aria-label="Arsip Bagan Asli">
+      <div class="archive-layout">
+        <div class="archive-image-wrap">
+          <div class="archive-image-toolbar">
+            <span><strong>Sumber Arsip:</strong> Pola Marga-Marga Suku Simalungun (Hal. 279)</span>
+            <button type="button" id="btnToggleArchiveZoom" class="btn btn-ghost-dark" style="padding:5px 12px;font-size:0.78rem">Perbesar Gambar</button>
+          </div>
+          <div class="archive-img-viewport">
+            <img src="assets/bagan-asli.jpg" id="archiveImage" alt="Bagan Asli Pola Marga-Marga Suku Simalungun Halaman 279" />
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="nb-card">
+            <h2 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.38rem">Transkripsi Catatan (NB)</h2>
+            <p style="margin:0;color:var(--ink-secondary);font-size:0.86rem">
+              Dikutip sesuai teks pada bagian bawah bagan halaman 279:
+            </p>
+            <ul class="nb-list" id="nbListArchive"></ul>
+          </div>
+
+          <div class="panel-card">
+            <h2 style="font-size:1.2rem">Ringkasan Struktur Data</h2>
+            <p class="panel-lead" style="margin-bottom:14px">
+              Seluruh cabang, gelar, wilayah pamatang, dan sub-marga dari dokumen di samping telah didigitalisasi ke dalam pohon interaktif.
+            </p>
+            <div class="meta-grid" id="archiveSummaryGrid"></div>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-light);display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" id="btnResetCustom" class="btn btn-danger-soft">Reset Tambahan Pengguna</button>
+              <button type="button" onclick="window.print()" class="btn">Cetak Halaman</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Tambah Sub-Marga -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="addModalTitle">Tambah Sub-Marga / Catatan Keluarga</h3>
+        <button type="button" class="modal-close" id="btnCloseAddModal" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="addSubMargaForm">
+        <div class="modal-body">
+          <p style="margin:0 0 14px;font-size:0.84rem;color:var(--ink-secondary)">
+            Sesuai catatan <strong>NB poin 2</strong> bahwa sub-marga pada bagan belum lengkap seluruhnya, Anda dapat menambahkan sub-marga atau garis keluarga sendiri. Data tersimpan otomatis di peramban (lokal) dan ditandai khusus.
+          </p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inputParentBranch">Pilih Cabang Induk</label>
+              <select id="inputParentBranch" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="inputSubName">Nama Sub-Marga / Tokoh</label>
+              <input type="text" id="inputSubName" class="form-control" placeholder="Contoh: Damanik Sihaloho / Purba Dasuha..." required />
+            </div>
+            <div class="form-group">
+              <label for="inputSubRegion">Wilayah / Pamatang / Keterangan Singkat (Opsional)</label>
+              <input type="text" id="inputSubRegion" class="form-control" placeholder="Contoh: Pamatang Raya / Gelar Ompu..." />
+            </div>
+            <div class="form-group">
+              <label for="inputSubDesc">Catatan Tambahan (Opsional)</label>
+              <textarea id="inputSubDesc" class="form-control" rows="2" placeholder="Cerita singkat, asal huta, atau keterangan keluarga..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelAddModal">Batal</button>
+          <button type="submit" class="btn btn-gold">Simpan ke Silsilah</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
